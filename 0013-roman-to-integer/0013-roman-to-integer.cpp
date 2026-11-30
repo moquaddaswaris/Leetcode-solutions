@@ -12,12 +12,12 @@ public:
             {'M', 1000}
         };
 
-        for (int i=0; i<s.length(); i++){
-            if (i+1<s.length() && mp[s[i]] < mp[s[i+1]]){
+        for(int i=0; i<s.length(); i++){
+            if(i+1<s.length() && mp[s[i]] < mp[s[i+1]]){
                 intNum = intNum - mp[s[i]];
             }
-            
-            else intNum += mp[s[i]];
+
+            else intNum = intNum + mp[s[i]];
         }
 
         return intNum;
