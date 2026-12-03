@@ -13,7 +13,7 @@ public:
         };
 
         for(int i=0; i<s.length(); i++){
-            if(i+1<s.length() && mp[s[i]] < mp[s[i+1]]){
+            if(i+1<s.length() && mp[s[i]]<mp[s[i+1]]){
                 intNum = intNum - mp[s[i]];
             }
 
