@@ -5,6 +5,8 @@ public:
         int l = 0;
         int r = nums.size() - 1;
 
+        // all dupliacte numbers make perfect (odd, even) pairs.
+        // when unique no comes the pairing will change.
         while(l<r){
             int mid = (l+r)/2;
 
