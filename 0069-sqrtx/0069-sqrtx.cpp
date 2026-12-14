@@ -2,12 +2,17 @@ class Solution {
 public:
     int mySqrt(int x) {
         int ans = 0;
+        int low = 1;
+        int high = x;
 
-        for(int i = 1; i <= x; i++){
-            if(1LL * i * i <= x){
-                ans = i;
+        while(low<=high){
+            int mid = low + (high-low)/2;
+
+            if(1LL*mid*mid <= x){
+                ans = mid;
+                low = mid+1;
             }
-            else break;
+            else high = mid-1;
         }
 
         return ans;
