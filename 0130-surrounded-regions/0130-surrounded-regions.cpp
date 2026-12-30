@@ -3,7 +3,6 @@ public:
     void solve(vector<vector<char>>& board) {
         int m = board.size();
         int n = board[0].size();
-
         vector<vector<int>> vis(m, vector<int>(n, 0));
         queue<pair<int, int>> q;
 
@@ -18,7 +17,6 @@ public:
 
         int delRow[] = {-1, 0, 1, 0};
         int delCol[] = {0, 1, 0, -1};
-
         while(!q.empty()){
             int row = q.front().first;
             int col = q.front().second;
@@ -32,7 +30,6 @@ public:
                    ncol>=0 && ncol<n &&
                    !vis[nrow][ncol] &&
                    board[nrow][ncol]=='O'){
-
                     vis[nrow][ncol] = 1;
                     q.push({nrow, ncol});
                 }
