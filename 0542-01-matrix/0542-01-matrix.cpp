@@ -26,7 +26,6 @@ public:
             q.pop();
 
             ans[row][col] = dist;
-
             for(int i=0; i<4; i++){
                 int nrow = row + delRow[i];
                 int ncol = col + delCol[i];
@@ -34,7 +33,6 @@ public:
                 if(nrow>=0 && nrow<m &&
                    ncol>=0 && ncol<n &&
                    !vis[nrow][ncol]){
-
                     vis[nrow][ncol] = 1;
                     q.push({{nrow, ncol}, dist+1});
                 }
