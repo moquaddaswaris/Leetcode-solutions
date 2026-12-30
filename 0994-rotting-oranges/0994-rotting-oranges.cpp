@@ -5,12 +5,12 @@ public:
         int m = grid.size();
         int n = grid[0].size();
         vector<vector<int>> rotten(m, vector<int>(n, 0));
-        queue<pair<int, int>> q;
+        queue<pair<pair<int,int>, int>> q;
 
         for(int i=0; i<m; i++){
             for(int j=0; j<n; j++){
-                if(grid[i][j]==2){
-                    q.push({i, j});
+                if(grid[i][j] == 2){
+                    q.push({{i, j}, 0});
                     rotten[i][j] = 1;
                 }
             }
@@ -20,34 +20,30 @@ public:
         int delCol[] = {0, 1, 0, -1};
         int time = 0;
         while(!q.empty()){
-            int size = q.size();
-            bool flag = false;
+            int row = q.front().first.first;
+            int col = q.front().first.second;
+            int t = q.front().second;
+            q.pop();
 
-            for(int k=0; k<size; k++){
-                int row = q.front().first;
-                int col = q.front().second;
-                q.pop();
+            time = max(time, t);
 
-                // traverse all 4 neighbours
-                for(int i=0; i<4; i++){
-                    int nrow = row + delRow[i];
-                    int ncol = col + delCol[i];
+            for(int i=0; i<4; i++){
+                int nrow = row + delRow[i];
+                int ncol = col + delCol[i];
 
-                    if(nrow>=0 && nrow<m && ncol>=0 && ncol<n && 
-                        !rotten[nrow][ncol] && grid[nrow][ncol]==1){
-                            q.push({nrow, ncol});
-                            rotten[nrow][ncol] = 1;
-                            flag = true;
-                    }
+                if(nrow >= 0 && nrow < m && 
+                   ncol >= 0 && ncol < n &&
+                   !rotten[nrow][ncol] && grid[nrow][ncol]==1){
+
+                    q.push({{nrow, ncol}, t+1});
+                    rotten[nrow][ncol] = 1;
                 }
             }
-
-            if(flag) time++;
         }
 
         for(int i=0; i<m; i++){
             for(int j=0; j<n; j++){
-                if(grid[i][j]==1 && !rotten[i][j]){
+                if(grid[i][j] == 1 && !rotten[i][j]){
                     return -1;
                 }
             }
